@@ -18,7 +18,7 @@ jobs:
     permissions:
       contents: write  # for softprops/action-gh-release to create GitHub release
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v7
     - name: Install NDK
       run: echo "y" | sudo ${ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager --install "ndk;19.2.5345600"  "tools" "build-tools;30.0.3"  "platforms;android-30"
     - run: git clone https://github.com/benibela/xidel.git
