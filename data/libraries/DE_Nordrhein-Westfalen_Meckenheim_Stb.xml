@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<library>
+  <longName value="Öffentliche Bücherei Meckenheim"/>
+  <shortName value="Meckenheim"/>
+
+  <template value="bibliothecaplus"/>
+  <variable name="urlaccount" value="https://meckenheim.bibliotheca-open.de/Mein-Konto"/>
+  <variable name="urlsearch" value="https://meckenheim.bibliotheca-open.de/Mediensuche/Erweiterte-Suche"/>
+
+  <homepage value="https://www.buecherei-meckenheim-alfter.de/"/>
+  <testing-search value="yes"/>
+  <testing-account value="yes"/>
+</library>

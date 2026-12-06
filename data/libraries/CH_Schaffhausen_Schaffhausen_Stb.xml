@@ -1,0 +1,6 @@
+<library>
+<longname value="Bibliotheken Schaffhausen"/>
+<template value="netbiblio"/>
+<variable name="baseurl" value="https://opac.bibliotheken-schaffhausen.ch/netBiblio"/>
+<homepage value="https://bibliotheken-schaffhausen.ch/"/>
+</library>

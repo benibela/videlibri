@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<library>
+  <longName value="Öffentliche Bücherei Alfter"/>
+  <shortName value="Alfter"/>
+
+  <template value="bibliothecaplus"/>
+  <variable name="urlaccount" value="https://open.buecherei-alfter.de/Mein-Konto"/>
+  <variable name="urlsearch" value="https://open.buecherei-alfter.de/Mediensuche/Erweiterte-Suche"/>
+
+  <homepage value="https://www.buecherei-meckenheim-alfter.de/"/>
+  <testing-search value="yes"/>
+  <testing-account value="yes"/>
+</library>
