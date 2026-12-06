@@ -11,15 +11,15 @@ plugins {
 android
 {
   namespace "de.benibela.videlibri"
-  compileSdkVersion 35
-  buildToolsVersion "35.0.0"
+  compileSdkVersion 36
+  buildToolsVersion "36.0.0"
   viewBinding.enabled = true
   ndkVersion "19.2.5345600"
   
   defaultConfig
   {
     minSdkVersion 14
-      targetSdkVersion 35
+      targetSdkVersion 36
       ndk {
       abiFilters 'armeabi-v7a', 'x86', 'arm64-v8a', 'x86_64'
     }

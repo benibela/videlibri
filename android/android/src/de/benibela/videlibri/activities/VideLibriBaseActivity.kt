@@ -17,6 +17,8 @@ import androidx.annotation.LayoutRes
 import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.GravityCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.viewbinding.ViewBinding
 import com.google.android.material.navigation.NavigationView
@@ -90,12 +92,43 @@ open class VideLibriBaseActivity: AppCompatActivity(){
 
     override fun setContentView(@LayoutRes layoutResID: Int) {
         super.setContentView(layoutResID)
-        initActionBar()
+        afterSetContentView()
     }
 
     override fun setContentView(view: View) {
         super.setContentView(view)
+        afterSetContentView()
+    }
+
+    private fun afterSetContentView(){
         initActionBar()
+        handleEdgeToEdge()
+    }
+
+    private fun handleEdgeToEdge() {
+        if (Build.VERSION.SDK_INT < 35) return          // older Android: not edge-to-edge, nothing to do
+        val content = findViewById<ViewGroup>(android.R.id.content) ?: return
+        val toolbar = findViewById<View>(R.id.actionbar)
+        val toolbarHeight = toolbar?.layoutParams?.height ?: 0
+        val toolbarPaddingTop = toolbar?.paddingTop ?: 0
+
+        ViewCompat.setOnApplyWindowInsetsListener(content) { v, insets ->
+            val bars = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())
+            // adjustResize no longer works by itself under edge-to-edge, so include the keyboard
+            val bottom = maxOf(bars.bottom, insets.getInsets(WindowInsetsCompat.Type.ime()).bottom)
+
+            if (toolbar != null) {
+                v.setPadding(bars.left, 0, bars.right, bottom)
+                toolbar.setPadding(toolbar.paddingLeft, toolbarPaddingTop + bars.top,
+                    toolbar.paddingRight, toolbar.paddingBottom)
+                toolbar.layoutParams = toolbar.layoutParams.apply { height = toolbarHeight + bars.top }
+            } else {
+                v.setPadding(bars.left, bars.top, bars.right, bottom)
+            }
+            WindowInsetsCompat.CONSUMED
+        }
+        ViewCompat.requestApplyInsets(content)
     }
 
     private fun initActionBar(){

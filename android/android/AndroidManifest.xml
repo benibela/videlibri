@@ -21,6 +21,7 @@
         android:hasFragileUserData="true"
         android:restoreAnyVersion="true"
         android:supportsRtl="false"
+        android:enableOnBackInvokedCallback="false"
         tools:ignore="UnusedAttribute">
 <!--        <uses-library android:name="org.apache.http.legacy" android:required="false" /> < !- - reactivated httpclient removed with 23 -->
         <activity android:name=".activities.LendingList"
@@ -109,8 +110,10 @@
             android:launchMode="singleTop"/>
 
         <service android:name=".notifications.service.NotificationService" > </service>
-        <service android:name=".notifications.jobs.NotificationJobService" android:permission="android.permission.BIND_JOB_SERVICE"  />
-        <service android:name=".notifications.jobs.NotificationJobServiceNoUpdate" android:permission="android.permission.BIND_JOB_SERVICE"  />
+        <service android:name=".notifications.jobs.NotificationJobService" android:permission="android.permission.BIND_JOB_SERVICE"
+            tools:targetApi="21" />
+        <service android:name=".notifications.jobs.NotificationJobServiceNoUpdate" android:permission="android.permission.BIND_JOB_SERVICE"
+            tools:targetApi="21" />
 
         <receiver android:name=".notifications.NotificationOnBootCompleted"
                 android:permission="android.permission.RECEIVE_BOOT_COMPLETED"
