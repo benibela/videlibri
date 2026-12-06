@@ -21,9 +21,11 @@
         <th></th>*
         <td></td>*
       </t:siblings-header>
-    </tr></thead><tbody><tr>{$book := {}}
+    </tr></thead><tbody><tr>
+      {$book := if ($mode eq "orders") then {"_cancelId": string((@data-rowkey, .//@data-itemkey)[1])} 
+                else {"_renewId": string((@data-rowkey, .//@data-itemkey)[1])}}
       <t:siblings>
-				<td>{$book( if ($mode eq "orders") then "_cancelId" else "_renewId") := ./input/@value}</td>
+				<td><input>{$book( if ($mode eq "orders") then "_cancelId" else "_renewId") := @value}</input>?</td>
         <td>{$book.id}</td>
         <td><!--<img src="/Media/Icons/journal.gif" alt="Zeitschrift"><br>Zeitschrift--></td>
         <td>{$book.author := join(br/preceding-sibling::text())}<a>{$book.title}</a></td>

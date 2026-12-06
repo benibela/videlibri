@@ -36,6 +36,7 @@
   /account/renew?selectedItems%5B0%5D=96188&returnUrl=%2Faccount%2Fcirculations 
   /account/renew?selectedItems%5B0%5D=96188&selectedItems%5B1%5D=4821&returnUrl=%2Faccount%2Fcirculations -->
   <page url="{$baseurl}/account/renew?{join($renew-books!(x'selectedItems%5B{position()-1}%5D={_renewId}'), $amp)}"> </page>     
+  <pattern><body><div class="alert alert-danger">{vl:raise(normalize-space())}</div>?</body></pattern>
   <call action="update-all"/>
 </action>
 
