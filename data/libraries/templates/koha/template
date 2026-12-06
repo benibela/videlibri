@@ -18,10 +18,11 @@
   <page url="{$kohaurl}opac-user.pl"/>
   <pattern>
     <form t:condition="contains(@action, 'opac-user.pl')">
-    {$request := form(., {"userid": $username, "password": $password})}
+      <input t:condition="@name=('login_userid', 'userid')" t:form-request="$username"/>
+      <input t:condition="@name=('login_password', 'password')" t:form-request="$password"/>
     </form>
   </pattern>
-  <page url="{$request}"/>
+  <page url="{$form-request}"/>
 </action>
 
 
