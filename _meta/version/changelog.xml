@@ -1,10 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <?xml-stylesheet type="text/xsl" href="../changelog.xsl"?>
 <changelog program="Bibliothek-App VideLibri">
-      <build version="2962" date="2026-08-05">
+      <build version="2963" date="2026-12-11">
         <download url="http://videlibri.sourceforge.net/updates/videlibri-setup.exe" platform="WINDOWS" execute="&quot;$DOWNLOAD&quot;  /SP- /noicons &quot;/dir=$OLDPATH&quot; " restart="true"/>
         <download url="http://videlibri.sourceforge.net/updates/videlibri-linux32.deb" platform="LINUX32" execute=""/>
         <download url="http://videlibri.sourceforge.net/updates/videlibri-linux64.deb" platform="LINUX64" execute=""/>
+        <change>Android 16 Kompatibilität (kaum getestet)</change>
+        <fix>koha: Neues Login-System, für viele Bibliotheken (z.B.: Karlsruhe, Darmstadt, Verl, Saarbrücken, ..).</fix>
+        <fix>netbiblio: Verlängerungen</fix>
+        <fix>Aktualisierte feste HTTPS-Zertifikate</fix>
+        <add>Bibliotheken Schaffhausen, Öffentliche Bücherei Alfter, Öffentliche Bücherei Meckenheim</add>
+     </build>
+      <build version="2962" date="2026-08-05">
         <change>Android HTTPS-Zertifikate.</change>
         <change>VÖBB: Keine Meldung bei leeren Suchergebnissen.</change>
         <fix>Stadtbibliothek Darmstadt: Anpassung an neuen Katalog.</fix>

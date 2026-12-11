@@ -1,0 +1,5 @@
+* Android 16 Kompatibilität (kaum getestet)
+* koha: Neues Login-System, für viele Bibliotheken (z.B.: Karlsruhe, Darmstadt, Verl, Saarbrücken, ..).
+* netbiblio: Verlängerungen
+* Aktualisierte feste HTTPS-Zertifikate
+* Bibliotheken Schaffhausen, Öffentliche Bücherei Alfter, Öffentliche Bücherei Meckenheim

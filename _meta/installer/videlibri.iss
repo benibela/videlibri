@@ -1,8 +1,8 @@
 ﻿
  [Setup]
 ;Change this in every version
-AppVerName=VideLibri 2.962
-AppVersion=2.962
+AppVerName=VideLibri 2.963
+AppVersion=2.963
 
 ;Don't change
 ;Unicode-Check: ääääääööööüüüüüü

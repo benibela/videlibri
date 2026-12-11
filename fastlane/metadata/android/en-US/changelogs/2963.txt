@@ -1,0 +1,5 @@
+* Android 16 compatibility
+* koha: New Login-System, for many libs (e.g.: Karlsruhe, Darmstadt, Verl, Saarbrücken, ..).
+* netbiblio: merge netbiblio patch sourceforge#25
+* update not accepted https certs; add Kiel, Halle, Karlsruhe
+* add Bibliotheken Schaffhausen, Öffentliche Bücherei Alfter, Öffentliche Bücherei Meckenheim
